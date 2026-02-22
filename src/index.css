@@ -1,0 +1,531 @@
+@import "tailwindcss";
+
+html,
+body {
+  font-family: "Rubik", sans-serif;
+  scroll-behavior: smooth;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #f0fdfa;
+  /* lightest teal — site-wide constant background */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+.playfair-display {
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+}
+
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+}
+
+@keyframes soft-pulse {
+
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 6s ease-in-out infinite;
+}
+
+
+@keyframes sparkle-fade {
+  0% {
+    opacity: 0.6;
+    transform: scale(1) translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.4) translateY(-8px);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  /* smaller = subtle */
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: sparkle-fade 0.5s ease-out forwards;
+  filter: blur(1px);
+}
+
+@keyframes sparkle-fade {
+  0% {
+    opacity: 0.6;
+    transform: scale(1) translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.4) translateY(-8px);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  /* smaller = subtle */
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: sparkle-fade 0.5s ease-out forwards;
+  filter: blur(1px);
+}
+
+@keyframes soft-pulse {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 9s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+
+/* ===== Reveal & Float ===== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes soft-pulse {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 9s ease-in-out infinite;
+}
+
+/* ===== OUTER SPARKLE ORBITS ===== */
+
+.sparkle-orbit {
+  position: absolute;
+  inset: -28px;
+  /* THIS keeps sparkles OUTSIDE */
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.sparkle-orbit.slow {
+  animation: orbit 32s linear infinite;
+}
+
+.sparkle-orbit.fast {
+  animation: orbit 22s linear infinite reverse;
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sparkle-point {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #f8e6c1;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(248, 230, 193, 0.7);
+}
+
+/* evenly spaced */
+.sparkle-point:nth-child(1) {
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+}
+
+.sparkle-point:nth-child(2) {
+  top: 0%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sparkle-point:nth-child(3) {
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.sparkle-point:nth-child(4) {
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sparkle-point.soft {
+  width: 4px;
+  height: 4px;
+  background: #9fe0d8;
+  box-shadow: 0 0 8px rgba(159, 224, 216, 0.6);
+}
+
+/* ===== Ambient Orb Motion ===== */
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(18px) rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg) translateX(18px) rotate(-360deg);
+  }
+}
+
+.orb {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.25;
+  animation: orbit 18s linear infinite;
+}
+
+/* ===== Gradient Border Shimmer ===== */
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.shimmer-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 2rem;
+  padding: 1px;
+  background: linear-gradient(120deg,
+      rgba(255, 255, 255, 0.2),
+      rgba(248, 230, 193, 0.4),
+      rgba(5, 135, 122, 0.4),
+      rgba(255, 255, 255, 0.2));
+  background-size: 200% 200%;
+  animation: shimmer 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes soft-pulse {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 9s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+/* Ambient orbiting orbs */
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(18px) rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg) translateX(18px) rotate(-360deg);
+  }
+}
+
+.orb {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.25;
+  animation: orbit 20s linear infinite;
+  pointer-events: none;
+}
+
+/* Gradient shimmer border */
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.shimmer-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 2rem;
+  padding: 1px;
+  background: linear-gradient(120deg,
+      rgba(255, 255, 255, 0.2),
+      rgba(248, 230, 193, 0.4),
+      rgba(5, 135, 122, 0.4),
+      rgba(255, 255, 255, 0.2));
+  background-size: 200% 200%;
+  animation: shimmer 14s linear infinite;
+  pointer-events: none;
+}
+
+/* Fade up */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
+
+/* Floating anchor card */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+/* Soft background pulse */
+@keyframes soft-pulse {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 9s ease-in-out infinite;
+}
+
+.perspective {
+  perspective: 1200px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@tailwind utilities;
+
+/* ================================================= */
+/* ================ SHINE CARD ===================== */
+/* ================================================= */
+
+.shine-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(120deg,
+      transparent 35%,
+      rgba(5, 135, 122, 0.9),
+      transparent 65%);
+  background-size: 200% 200%;
+  animation: shine-move 3.5s linear infinite;
+}
+
+.shine-card-inner {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes shine-move {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
